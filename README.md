@@ -1,6 +1,6 @@
 # k-geo-tiles
 
-K1812 · 地图瓦片编号 · **v0.1.0** · K `>=0.8.5` · [MIT](LICENSE) · [生态目录](https://github.com/kense-labs/kense/tree/main/ecosystem)
+K1812 · 地图瓦片编号 · **v0.1.1** · K `>=0.8.5` · [MIT](LICENSE) · [生态目录](https://github.com/kense-labs/kense/tree/main/ecosystem)
 
 Web Mercator Slippy Map (Z/X/Y) 瓦片编号与 QuadKey 编码计算，校验缩放级别 0..20 与极区 Mercator 纬度上限。
 
@@ -11,7 +11,7 @@ Web Mercator Slippy Map (Z/X/Y) 瓦片编号与 QuadKey 编码计算，校验缩
 在消费项目运行以下命令安装并锁定兼容版本，随后在源码中 `import geo_tiles;`：
 
 ```sh
-k add kense-labs/k-geo-tiles --version "^0.1.0"
+k add kense-labs/k-geo-tiles --version "^0.1.1"
 k lock
 k audit
 ```
