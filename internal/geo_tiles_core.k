@@ -1,4 +1,4 @@
-namespace core;
+namespace geo_tiles_core;
 
 import std;
 

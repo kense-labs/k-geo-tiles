@@ -1,7 +1,7 @@
 namespace geo_tiles;
 
 import std;
-import .internal.core;
+import .internal.geo_tiles_core;
 
 struct TileCoord {
     ok:      bool     = false,
@@ -25,7 +25,7 @@ fn tile_at(lat_e4: i64, lon_e4: i64, zoom: i64) -> TileCoord {
     if lon_e4 < -1800000 || lon_e4 > 1800000 || lat_e4 < -850511 || lat_e4 > 850511 {
         return TileCoord { ok: false, rc: 2, .. };
     }
-    let n = core::pow2(zoom);
+    let n = geo_tiles_core::pow2(zoom);
     var tx = ((lon_e4 + 1800000) * n) / 3600000;
     if tx >= n { tx = n - 1; }
     if tx < 0 { tx = 0; }
@@ -35,8 +35,8 @@ fn tile_at(lat_e4: i64, lon_e4: i64, zoom: i64) -> TileCoord {
     var qk: u8[..24] = "";
     var i = zoom;
     while i > 0 {
-        let mask = core::pow2(i - 1);
-        qk.push(core::quadkey_digit(tx, ty, mask));
+        let mask = geo_tiles_core::pow2(i - 1);
+        qk.push(geo_tiles_core::quadkey_digit(tx, ty, mask));
         i -= 1;
     }
     return TileCoord { ok: true, rc: 0, z: zoom, x: tx, y: ty, quadkey: qk };
