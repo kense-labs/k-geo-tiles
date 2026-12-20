@@ -11,5 +11,10 @@ fn main() {
 
     let z0 = geo_tiles::tile_at(-450000, -1800000, 0);
     assert(z0.ok && z0.x == 0 && z0.y == 0 && z0.quadkey[..].len == 0);
+
+    let b1 = geo_tiles::tile_at(0, 0, 21);
+    assert(!b1.ok && b1.rc == 1);
+    assert(geo_tiles::tiles_diagnostic(0) == "ok");
+    assert(geo_tiles::tiles_diagnostic(1) == "zoom_out_of_range");
     print("E2E OK");
 }
