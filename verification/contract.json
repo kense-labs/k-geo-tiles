@@ -1,0 +1,8 @@
+{
+  "scope": "Web Mercator Slippy Map (Z/X/Y) 瓦片编号与 QuadKey 编码计算，校验缩放级别 0..20 与极区 Mercator 纬度上限。",
+  "domain": "赤道/东西半球/极区与缩放层级 -1..21 共 32 组地图瓦片编号验证。",
+  "mutant": [
+    "    if zoom < 0 || zoom > 20 {",
+    "    if zoom < 0 || zoom > 24 {"
+  ]
+}
