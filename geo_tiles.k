@@ -12,13 +12,13 @@ struct TileCoord {
     quadkey: u8[..24] = "",
 }
 
-fn tiles_diagnostic(rc: i64) -> const u8[:] {
+inline fn tiles_diagnostic(rc: i64) -> const u8[:] {
     if rc == 0 { return "ok"; }
     if rc == 1 { return "zoom_out_of_range"; }
     return "coordinate_outside_web_mercator";
 }
 
-fn tile_at(lat_e4: i64, lon_e4: i64, zoom: i64) -> TileCoord {
+inline fn tile_at(lat_e4: i64, lon_e4: i64, zoom: i64) -> TileCoord {
     if zoom < 0 || zoom > 20 {
         return TileCoord { ok: false, rc: 1, .. };
     }
